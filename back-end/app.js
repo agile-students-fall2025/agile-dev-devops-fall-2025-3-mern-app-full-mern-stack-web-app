@@ -11,6 +11,7 @@ app.use(cors()) // allow cross-origin resource sharing
 // use express's builtin body-parser middleware to parse any data included in a request
 app.use(express.json()) // decode JSON-formatted incoming POST data
 app.use(express.urlencoded({ extended: true })) // decode url-encoded incoming POST data
+app.use(express.static('public'));
 
 // connect to database
 mongoose
@@ -77,6 +78,17 @@ app.post('/messages/save', async (req, res) => {
     })
   }
 })
+
+app.get("/about", (req, res) => {
+  res.json({
+    name: "Ajok Thon",
+    bio: `Hi! I’m a senior Computer Science student at New York University who loves learning how technology can make everyday life better. 
+When I’m not coding, you’ll probably find me in the kitchen trying out new recipes, traveling to new places, or hunting for the best local food spots. 
+\nI enjoy exploring new cultures, flavors, and ideas—both through tech and through the meals I share along the way.`,
+    imageUrl: "/myPhoto.png"
+  });
+});
+
 
 // export the express app we created to make it available to other modules
 module.exports = app // CommonJS export style!
