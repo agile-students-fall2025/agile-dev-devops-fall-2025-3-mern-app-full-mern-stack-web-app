@@ -12,6 +12,11 @@ app.use(cors()) // allow cross-origin resource sharing
 app.use(express.json()) // decode JSON-formatted incoming POST data
 app.use(express.urlencoded({ extended: true })) // decode url-encoded incoming POST data
 
+app.use(express.static('public'))
+
+const aboutRoute = require('./routes/about')
+
+
 // connect to database
 mongoose
   .connect(`${process.env.DB_CONNECTION_STRING}`)
@@ -39,6 +44,9 @@ app.get('/messages', async (req, res) => {
     })
   }
 })
+
+const aboutRouter = require('./routes/about');
+app.use('/about', aboutRouter);
 
 // a route to handle fetching a single message by its id
 app.get('/messages/:messageId', async (req, res) => {
